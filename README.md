@@ -9,7 +9,7 @@ VRCBreeze is Non-Destructive prefab that allows you to create any bone move in t
 - Wind Speed, Direction, Local Rotation, Indoor Detection, and Speed/Direction Randomization!
 
 - VRCBreeze Prefab uses:
-   - 5 Contact Receivers,
+   - 2 Contact Receivers,
    - 1 Contact Sender,
    - 1 Raycast,
    - 4 VRC Constraints,
