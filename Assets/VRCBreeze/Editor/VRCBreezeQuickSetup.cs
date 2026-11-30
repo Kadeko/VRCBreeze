@@ -14,14 +14,17 @@ namespace VRCBreeze
         [Tooltip("Drag VRCBreeze.prefab from your Avatar! If you do not have it, get it from 'Assets/VRCBreeze/Prefabs/VRCBreeze.prefab' and drag it into your Avatar.")]
         public VRCBreezeCreator VRCBreezePrefab;
 
-        [Tooltip("Assign your desired Wind Anchor here. We recommend that to be 'Hips' or 'Head'.")]
+        [Tooltip("Assign your desired Wind Anchor here. We recommend that to be Hips, Chest or Head.")]
         public HumanoidBoneOption windAnchor = HumanoidBoneOption.Unchanged;
 
         [Tooltip("Bones, that will be controlled by wind.")]
         public List<GameObject> newBreezeBones;
 
-        [Tooltip("How much is this bone influenced by wind. The weight multiplies by Wind Strength.\nWind Strength * Weight."), Range(0f, 2f)]
-        public float newBreezeBoneWeights = 1f;
+        [Tooltip("How much is every bone influenced by wind. The weight multiplies by Wind Speed.\nWind Speed * Weight."), Range(0f, 2f)]
+        public float breezeBoneWeight = 1f;
+
+        [Tooltip("If enabled, every bone's bending follows the limits of the PhysBone that controls it.")]
+        public bool usePhysBoneLimits = false;
 
         public SerializedObject serializedObject;
 
@@ -50,7 +53,7 @@ namespace VRCBreeze
                     continue;
                 }
                 var prop = iterator.Copy();
-                if (prop.name == "newBreezeBoneWeights")
+                if (prop.name == "breezeBoneWeight")
                 {
                     var container = new VisualElement();
                     container.style.flexDirection = FlexDirection.Row;
@@ -158,7 +161,8 @@ namespace VRCBreeze
                     merged.Add(new BoneObjects
                     {
                         breezeBone = bone,
-                        breezeBoneWeight = newBreezeBoneWeights
+                        breezeBoneWeight = breezeBoneWeight,
+                        usePhysBoneLimits = usePhysBoneLimits
                     });
                 }
             }

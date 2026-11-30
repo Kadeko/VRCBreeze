@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -14,6 +13,7 @@ namespace VRCBreeze
         Rect headerSection;
         float headerSize = 100f;
         bool showTranslators = false;
+        bool showImportantComponents = false;
 
         List<Dictionary<string, string>> texts = new List<Dictionary<string, string>>();
 
@@ -52,7 +52,7 @@ namespace VRCBreeze
         private void OnEnable()
         {
             header_mainTexture = Resources.Load<Texture2D>("VRCB_Header");
-            texts = Localize();
+            texts = VRCBreezeLocalization.LoadAll();
         }
 
         public override void OnInspectorGUI()
@@ -110,7 +110,7 @@ namespace VRCBreeze
 
             EditorGUILayout.Space(15f);
 
-            creator.language = EditorGUILayout.Popup(localized_texts["_Select_Langauge"], (int)creator.language, new[] { 0, 1, 2, 3, 4, 5 }.Select(i => texts[i]["_Languages"]).ToArray(), DefaultPopupStyle);
+            creator.language = EditorGUILayout.Popup(localized_texts["_Select_Language"], (int)creator.language, new[] { 0, 1, 2, 3, 4, 5 }.Select(i => texts[i]["_Languages"]).ToArray(), DefaultPopupStyle);
 
             EditorGUILayout.Space(15f);
 
@@ -137,19 +137,25 @@ namespace VRCBreeze
             EditorGUILayout.LabelField(localized_texts["_Wind_Settings"], DefaultHeaderStyle);
 
             var windAnchor = serializedObject.FindProperty("windAnchor");
-            EditorGUILayout.PropertyField(windAnchor, new GUIContent(localized_texts["_Wind_Anchor"]));
+            EditorGUILayout.PropertyField(windAnchor, new GUIContent(localized_texts["windAnchor"]));
 
-            var windStrength = serializedObject.FindProperty("windStrength");
-            EditorGUILayout.PropertyField(windStrength, new GUIContent(localized_texts["_Wind_Strength"]));
+            var windSpeed = serializedObject.FindProperty("windSpeed");
+            EditorGUILayout.PropertyField(windSpeed, new GUIContent(localized_texts["_Wind_Speed"]));
 
             var windPattern = serializedObject.FindProperty("windPattern");
             EditorGUILayout.PropertyField(windPattern, new GUIContent(localized_texts["_Wind_Pattern"]));
 
+            var tangentMode = serializedObject.FindProperty("tangentMode");
+            EditorGUILayout.PropertyField(tangentMode, new GUIContent(localized_texts["_Tangent_Mode"]));
+
             var moveBonesAtRandomTime = serializedObject.FindProperty("moveBonesAtRandomTime");
             EditorGUILayout.PropertyField(moveBonesAtRandomTime, new GUIContent(localized_texts["_Moving_Bones_At_Random_Time"]));
 
-            var randomRange = serializedObject.FindProperty("randomRange");
-            EditorGUILayout.PropertyField(randomRange, new GUIContent(localized_texts["_Random_Range"]));
+            if (moveBonesAtRandomTime.boolValue)
+            {
+                var randomRange = serializedObject.FindProperty("randomRange");
+                EditorGUILayout.PropertyField(randomRange, new GUIContent(localized_texts["_Random_Range"]));
+            }
 
             EditorGUILayout.Space(15f);
             EditorGUILayout.LabelField(localized_texts["_Avatar_Bones"], DefaultHeaderStyle);
@@ -158,19 +164,30 @@ namespace VRCBreeze
             EditorGUILayout.PropertyField(bones, new GUIContent(localized_texts["_Bones"]), true);
 
             EditorGUILayout.Space(15f);
-            EditorGUILayout.LabelField(localized_texts["_Important_Components"], DefaultHeaderStyle);
-            
-            var rotationConstraint = serializedObject.FindProperty("rotationConstraint");
-            EditorGUILayout.PropertyField(rotationConstraint, new GUIContent(localized_texts["_Rotation_Constraint"]));
+            EditorGUILayout.LabelField(localized_texts["_Custom_Animations"], DefaultHeaderStyle);
 
-            var sourceAnimatorController = serializedObject.FindProperty("sourceAnimatorController");
-            EditorGUILayout.PropertyField(sourceAnimatorController, new GUIContent(localized_texts["_Animator_Controller"]));
+            var useCustomAnimations = serializedObject.FindProperty("useCustomAnimations");
+            EditorGUILayout.PropertyField(useCustomAnimations, new GUIContent(localized_texts["_Use_Custom_Animations"]));
+            if (useCustomAnimations.boolValue)
+            {
+                var breezeLeft = serializedObject.FindProperty("breezeLeft");
+                EditorGUILayout.PropertyField(breezeLeft);
+
+                var breezeRight = serializedObject.FindProperty("breezeRight");
+                EditorGUILayout.PropertyField(breezeRight);
+
+                var breezeForward = serializedObject.FindProperty("breezeForward");
+                EditorGUILayout.PropertyField(breezeForward);
+
+                var breezeBackward = serializedObject.FindProperty("breezeBackward");
+                EditorGUILayout.PropertyField(breezeBackward);
+
+                EditorGUILayout.Space(5f);
+                EditorGUILayout.HelpBox(localized_texts["_Custom_Animation_Info"], MessageType.Info);
+            }
 
             EditorGUILayout.Space(15f);
             EditorGUILayout.LabelField(localized_texts["_Debug"], DefaultHeaderStyle);
-
-            // var enableAutomaticWriteDefaults = serializedObject.FindProperty("enableAutomaticWriteDefaults");
-            // EditorGUILayout.PropertyField(enableAutomaticWriteDefaults, new GUIContent(localized_texts["_Enable_Automatic_Write_Defaults"]));
 
             var enableGizmos = serializedObject.FindProperty("enableGizmos");
             EditorGUILayout.PropertyField(enableGizmos, new GUIContent(localized_texts["_Enable_Gizmos"]));
@@ -181,37 +198,54 @@ namespace VRCBreeze
             EditorGUILayout.Space(5f);
             EditorGUILayout.HelpBox(localized_texts["_Write_Defaults_Info"], MessageType.Info);
 
+            EditorGUILayout.Space(15f);
+            var rotationConstraint = serializedObject.FindProperty("rotationConstraint");
+            var sourceAnimatorController = serializedObject.FindProperty("sourceAnimatorController");
+            //var expressionsMenu = serializedObject.FindProperty("expressionsMenu");
+            showImportantComponents = EditorGUILayout.Foldout(showImportantComponents, localized_texts["_Important_Components"], true, DefaultFoldoutStyle);
+            if (showImportantComponents)
+            {
+                EditorGUILayout.PropertyField(rotationConstraint, new GUIContent(localized_texts["_Rotation_Constraint"]));
+                EditorGUILayout.PropertyField(sourceAnimatorController, new GUIContent(localized_texts["_Animator_Controller"]));
+                //EditorGUILayout.PropertyField(expressionsMenu, new GUIContent(localized_texts["_Expressions_Menu"]));
+            }
+
+            EditorGUILayout.Space(15f);
+            EditorGUILayout.LabelField(localized_texts["_Review_Any_Alerts"], DefaultHeaderStyle);
+
+            bool errFound = false;
+
+            if (windAnchor.objectReferenceValue == null)
+            {
+                EditorGUILayout.HelpBox(localized_texts["_Error_Wind_Anchor"], MessageType.Error);
+                errFound = true;
+            }
+
+            if (windSpeed.floatValue <= 0f)
+            {
+                EditorGUILayout.HelpBox(localized_texts["_Error_Wind_Speed"], MessageType.Error);
+                errFound = true;
+            }
+
+            if (bones.arraySize == 0)
+            {
+                EditorGUILayout.HelpBox(localized_texts["_Error_Bones"], MessageType.Error);
+                errFound = true;
+            }
+
+            if (rotationConstraint.objectReferenceValue == null || sourceAnimatorController.objectReferenceValue == null)
+            {
+                EditorGUILayout.HelpBox(localized_texts["_Error_Components"], MessageType.Error);
+                errFound = true;
+            }
+
+            if (!errFound)
+            {
+                EditorGUILayout.HelpBox(localized_texts["_No_Issues"], MessageType.Info);
+            }
+
             serializedObject.ApplyModifiedProperties();
             //DrawDefaultInspector();
-        }
-
-        public List<Dictionary<string, string>> Localize()
-        {
-            List<Dictionary<string, string>> texts = new List<Dictionary<string, string>>();
-            StreamReader sr = new StreamReader(AssetDatabase.GUIDToAssetPath("26d24caea8e51d146b7e7c6a45a10688"));
-            bool n = false;
-            int _languageTotal = 6;
-
-            while (!sr.EndOfStream)
-            {
-                string line = sr.ReadLine();
-                string[] values = line.Split(';');
-                if (!n)
-                {
-                    for (int i = 0; i < _languageTotal; i++)
-                    {
-                        texts.Add(new Dictionary<string, string>());
-                    }
-                    n = true;
-                }
-
-                for (int j = 0; j < _languageTotal; j++)
-                {
-                    if (values[0] == "") break;
-                    texts[j].Add(values[0], values[j + 1]);
-                }
-            }
-            return texts;
         }
     }
 }

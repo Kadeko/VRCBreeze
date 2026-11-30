@@ -19,53 +19,97 @@ MonoBehaviour:
     saved: 1
     defaultValue: 0
     networkSynced: 1
+    bitWidth: 8
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Speed/Randomized
     valueType: 2
     saved: 1
     defaultValue: 0
     networkSynced: 0
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Direction/Value
     valueType: 1
     saved: 1
     defaultValue: 0
     networkSynced: 1
+    bitWidth: 8
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Direction/Randomized
     valueType: 2
     saved: 1
     defaultValue: 0
     networkSynced: 0
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/RandomUpdateRate
     valueType: 1
     saved: 1
     defaultValue: 0.125
     networkSynced: 0
+    bitWidth: 8
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/LocalRotation
     valueType: 2
     saved: 1
     defaultValue: 0
     networkSynced: 1
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/WorldActive
     valueType: 2
     saved: 0
     defaultValue: 0
     networkSynced: 0
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Indoors/Toggle
     valueType: 2
     saved: 1
     defaultValue: 0
     networkSynced: 1
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Indoors_Hit
     valueType: 2
     saved: 0
     defaultValue: 0
     networkSynced: 0
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Disable/RandomSpeed
     valueType: 2
     saved: 0
     defaultValue: 0
     networkSynced: 0
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0
   - name: VRCBreeze/Disable/RandomDirection
     valueType: 2
     saved: 0
     defaultValue: 0
     networkSynced: 0
+    bitWidth: 1
+    useCustomLerpDuration: 0
+    customLerpDuration: 0
+    flippedRepresentation: 0

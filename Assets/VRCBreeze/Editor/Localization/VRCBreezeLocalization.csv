@@ -1,13 +1,14 @@
-﻿_Select_Langauge;Select Language:;言語を選択： (Select Language);언어 선택：(Select Language);选择语言: (Select Language);Selecciona idioma: (Select Language);Selecionar idioma: (Select Language)
+﻿_Select_Language;Select Language:;言語を選択： (Select Language);언어 선택：(Select Language);选择语言: (Select Language);Selecciona idioma: (Select Language);Selecionar idioma: (Select Language)
 _Languages;English (EN);日本語 (JP);한국어 (KR);中文 (CN);Español (ES);Português (PT-BR)
 _Created_By;Created by:;製作者：;제작자：;作者：;Creado por:;Criado por:
 _Translators;Translators:;翻訳者：;번역자：;翻译者：;Traductores:;Tradutores:
 _Help_Documentation;Help & Documentation;ヘルプ＆ドキュメント;도움말 및 문서;帮助与文档;Ayuda y Documentación;Ajuda e Documentação
 _Quick_Setup;Quick Setup;クイックセットアップ;빠른 설치;快速设置;Instalación rápida;Instalação rápida
 _Wind_Settings;Wind Settings:;風の設定：;바람 설정：;风的设定：;Configuración del viento:;Configuração do vento:
-_Wind_Anchor;Wind Anchor;風の方向;바람의 방향 기준;风向;Ancla del viento;Ancoragem do vento
-_Wind_Strength;Wind Strength;風の強さ;바람의 강함;风的强度;Intensidad del viento;Intensidade do vento
+windAnchor;Wind Anchor;風の方向;바람의 방향 기준;风向;Ancla del viento;Ancoragem do vento
+_Wind_Speed;Wind Speed;風速;풍속;风速;Velocidad del viento;Velocidade do vento
 _Wind_Pattern;Wind Pattern;風のパターン;바람의 패턴;风型;Patrón de brisa;Padrão de vento
+_Tangent_Mode;Tangent Mode;タンジェントモード;탄젠트 모드;切线模式;Modo de tangente;Modo de tangente
 _Moving_Bones_At_Random_Time;Moving Bones at Random Time;ボーンをランダムなタイミングで動かす;본을 랜덤한 시간 간격으로 움직임;随机动骨移动时间;Mover huesos de forma aleatoria;Mover ossos de forma aleatória
 _Random_Range;Random Range;ランダムの範囲;랜덤 범위;随机范围;Rango aleatorio;Intervalo aleatório
 _Avatar_Bones;Avatar Bones:;アバターボーン：;아바타 본：;模型动骨：;Huesos del avatar:;Ossos do avatar:
@@ -17,18 +18,33 @@ breezeBone;Breeze Bone;風の影響を受けるボーン;적용할 대상 본;�
 breezeBoneWeight;Breeze Bone Weight;風の影響量;본의 영향도(웨이트);受风影响的程度;Peso del hueso con brisa;Índice de vento aos ossos
 invertX;Invert X;X軸反転;X축 반전;X轴反转;Invertir X;Inverter X
 invertZ;Invert Z;Z軸反転;Y축 반전;Z轴反转;Invertir Z;Inverter Z
+usePhysBoneLimits;Use PhysBone Limits;PhysBoneの制限を使用する;PhysBone 제한값 사용;使用 PhysBone 限制;Utilizar los límites de PhysBone;Usar os limites do PhysBone
+_Custom_Animations;Custom Animations:;カスタムアニメーション：;사용자 정의 애니메이션:;自定义动画：;Animaciones personalizadas:;Animações personalizadas:
+_Use_Custom_Animations;Use Custom Animations;カスタムアニメーションを使用する;사용자 정의 애니메이션 사용하기;使用自定义动画;Utilizar animaciones personalizadas;Usar animações personalizadas
+_Custom_Animation_Info;If you leave the animation field blank, it will be generated automatically. For custom animations, you do not need to set the wind speed, pattern, or random time/range. Bones must be assigned so that the system can configure Physbones.;アニメーションを空のままにすると、自動的に生成されます。カスタムアニメーションでは、「風力」、「パターン」、「ランダムな時間／範囲」の設定は不要です。システムがPhysbonesを設定できるように、ボーンは割り当てる必要があります。;애니메이션을 비워두면 자동으로 생성됩니다. 사용자 지정 애니메이션의 경우 풍속, 패턴, 무작위 시간/범위를 설정할 필요가 없습니다. 시스템이 Physbones를 구성할 수 있도록 본을 할당해야 합니다.;如果将“动画”字段留空，系统将自动生成动画。对于自定义动画，无需设置风速、模式或随机时间/范围。必须分配骨骼，以便系统能够配置 Physbones。;Si dejas el campo de animación en blanco, se generará automáticamente. Para animaciones personalizadas, no es necesario que configures la velocidad del viento, el patrón ni el tiempo o rango aleatorio. Es necesario asignar los huesos para que el sistema pueda configurar los Physbones.;Se você deixar o campo de animação em branco, ele será gerado automaticamente. Para animações personalizadas, não é necessário definir a velocidade do vento, o padrão ou o tempo/intervalo aleatório. É necessário atribuir os ossos para que o sistema possa configurar os Physbones.
 _Important_Components;Important Components (Do not modify!);重要なコンポーネント：（変更しないでください）;중요한 컴포넌트: (건들지 마세요!);重要组件：（请不要改动）;Componentes importantes: (¡No cambiar!);Componentes importantes: (Não modificar!)
 _Rotation_Constraint;Rotation Constraint;Rotation Constraint;Rotation Constraint;Rotation Constraint;Rotation Constraint;Rotation Constraint
 _Animator_Controller;Animator Controller;Animator Controller;Animator Controller;Animator Controller;Animator Controller;Animator Controller
+_Expressions_Menu;Expressions Menu;Expressions Menu;Expressions Menu;Expressions Menu;Expressions Menu;Expressions Menu
 _Debug;Debug:;デバッグ：;디버그：;调试：;Depuración:;Depuração:
 _Enable_Auto_Write_Defaults;Enable Automatic Write Defaults;Write Defaults自動設定オン;Write Defaults 자동 활성화;自动设定“写入默认”;Activar Write Defaults de forma automática;Ativar Write Defaults automaticamente
 _Write_Defaults_Info;If the avatar's animations aren't working properly, check whether the “Write Defaults” setting is turned on or off for all animations.;アバターのアニメーションが正しく動作しない場合は、すべてのアニメーションについて「Write Defaults」の設定がオン／オフになっているか確認してください。;아바타의 애니메이션이 제대로 작동하지 않는다면, 모든 애니메이션에 대해 ‘Write Defaults’ 설정이 켜져 있는지 또는 꺼져 있는지 확인하세요.;如果角色的动画无法正常显示，请检查所有动画的“Write Defaults”设置是否已启用或禁用。;Si las animaciones del avatar no funcionan correctamente, comprueba si la opción «Write Defaults» está activada o desactivada para todas las animaciones.;Se as animações do avatar não estiverem funcionando corretamente, verifique se a opção “Write Defaults” está ativada ou desativada para todas as animações.
 _Enable_Gizmos;Enable Gizmos;ギズモオン;기즈모 켜기;辅助图标;Activar Gizmos;Ativar Gizmos
+_Review_Any_Alerts;Review any Alerts:;アラートを確認する：;알림을 확인하세요:;查看所有警报：;Revisa las alertas:;Verifique se há algum alerta:
+_Error_Wind_Anchor;Missing Wind Anchor! You should use Hips, Chest or Head bone.;ウィンドアンカーがありません！ヒップ、チェスト、またはヘッドのボーンを使用してください。;윈드 앵커가 없습니다! 엉덩이, 가슴 또는 머리 본을 사용해야 합니다.;缺少风锚！请使用臀部、胸部或头部骨骼。;¡Falta el ancla de viento! Debes utilizar el hueso de la cadera, el pecho o la cabeza.;Falta a âncora de vento! Você deve usar o osso do quadril, do peito ou da cabeça.
+_Error_Wind_Speed;The wind speed must not be 0! If it's 0, that would mean there's absolutely no wind!;風速が0であってはなりません！もし0なら、風が全く吹いていないということになってしまいます！;풍속이 0이어서는 안 됩니다! 0이라면 바람이 전혀 불지 않는다는 뜻이니까요!;风速绝不能是0！如果风速是0，那就意味着完全没有风！;¡La velocidad del viento no puede ser 0! Si fuera 0, eso significaría que no hay viento en absoluto.;A velocidade do vento não pode ser 0! Se for 0, isso significaria que não há vento algum!
+_Error_Bones;Not enough bones! VRCBreeze won't work without bones.;骨が足りない！骨がないと、VRCBreezeは動作しません。;본이 부족해요! 본이 없으면 VRCBreeze가 작동하지 않습니다.;骨骼不够！如果没有骨骼，VRCBreeze 就无法运行。;¡No hay suficientes huesos! VRCBreeze no funciona sin huesos.;Não há ossos suficientes! O VRCBreeze não funciona sem ossos.
+_Error_Components;A critical component is missing! Please make sure VRCBreeze is installed correctly.;重要なコンポーネントが欠けています！VRCBreezeが正しくインストールされていることを確認してください。;중요한 구성 요소가 누락되었습니다! VRCBreeze가 올바르게 설치되었는지 확인해 주세요.;缺少一个关键组件！请确保已正确安装 VRCBreeze。;¡Falta un componente esencial! Asegúrate de que VRCBreeze esté instalado correctamente.;Está faltando um componente essencial! Verifique se o VRCBreeze está instalado corretamente.
+_No_Issues;No issues were found! VRCBreeze is ready to be uploaded.;問題は見つかりませんでした！VRCBreezeはアップロードの準備が整いました。;문제가 발견되지 않았습니다! VRCBreeze를 업로드할 준비가 되었습니다.;未发现任何问题！VRCBreeze 已准备好上传。;¡No se han detectado errores! VRCBreeze está listo para ser subido.;Não foram encontrados problemas! O VRCBreeze está pronto para ser enviado.
 _Copy_Bones_From_VRCBreeze;Copy Bones from VRCBreeze;VRCBreezeからボーンをコピー;VRCBreeze에서 본을 복사; 复制 VRCBreeze的骨骼;Copiar huesos desde VRCBreeze;Copiar ossos do VRCBreeze
 _Clear_Bones_From_VRCBreeze;Clear Bones from VRCBreeze;VRCBreezeからボーンをクリア;VRCBreeze에서 본을 삭제;清除VRCBreeze的骨骼;Limpiar huesos de VRCBreeze;Remover VRCBreeze dos ossos
 _Add_New_Bones_To_VRCBreeze;Add New Bones;新規ボーン追加;새로운 본 추가;指定新骨骼;Añadir nuevos huesos;Adicionar novos ossos
 _Final_Step;Final Step:;最終ステップ：;마지막 단계：;最终设定:;Paso final:;Passo final:
 VRCBreezePrefab;VRCBreeze Prefab;VRCBreezeプレハブ;VRCBreeze 프리팹;VRCBreeze预设;VRCBreeze Prefab;VRCBreeze Prefab
 newBreezeBones;Breeze Bones;風の影響を受けるボーン;적용할 대상 본;受风影响的骨骼;Hueso con brisa;Osso alvo
-newBreezeBoneWeights;Breeze Bone Weights;風の影響量;본의 영향도(웨이트);受风影响的程度;Peso del hueso con brisa;Índice de vento aos ossos
-windAnchor;Wind Anchor;風の方向;바람의 방향 기준;风向;Ancla del viento;Ancoragem do vento
+_Wind_Direction;Wind Direction;風向;풍향;风向;Dirección del viento;Direção do vento
+_Randomize_Speed;Randomize Speed;速度をランダム化する;속도 무작위 설정;随机调整速度;Velocidad aleatoria;Velocidade aleatória
+_Randomize_Direction;Randomize Direction;方向をランダムにする;방향 무작위 지정;随机化方向;Aleatorizar la dirección;Aleatorizar a direção
+_Random_Update_Rate;Random Update Rate;ランダムな更新頻度;무작위 업데이트 빈도;随机更新频率;Frecuencia de actualización aleatoria;Taxa de atualização aleatória
+_Local_Rotation;Local Rotation;ローカルローテーション;국소 회전;局部旋转;Rotación local;Rotação local
+_Indoor_Detection;Indoor Detection;屋内検知;실내 감지;室内检测;Detección en interiores;Detecção em ambientes fechados

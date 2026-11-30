@@ -5,6 +5,7 @@ using VRC.SDK3.Dynamics.Constraint.Components;
 using nadena.dev.ndmf;
 using nadena.dev.ndmf.runtime;
 using nadena.dev.ndmf.animator;
+using VRC.SDK3.Avatars.ScriptableObjects;
 
 namespace VRCBreeze
 {
@@ -19,6 +20,8 @@ namespace VRCBreeze
         public bool invertX = false;
         [Tooltip("Inverts rotation in Z axis. (forward / backward)")]
         public bool invertZ = false;
+        [Tooltip("If enabled, this bone's bending follows the limits of the PhysBone that controls it.")]
+        public bool usePhysBoneLimits = false;
     }
 
     [AddComponentMenu("VRCBreeze/VRC Breeze Creator")]
@@ -30,10 +33,13 @@ namespace VRCBreeze
         public GameObject windAnchor;
 
         [Tooltip("How strong is the wind."), Min(0f)]
-        public float windStrength = 10f;
+        public float windSpeed = 10f;
 
         [Tooltip("The key value (Y) must be between 0 and 1. The key time (X) can be longer. The script will remove the last key and replace it with the first key to complete the Animation loop.")]
         public AnimationCurve windPattern;
+
+        [Tooltip("Tangent mode used for the first key and last key of every generated bone curve.")]
+        public TangentMode tangentMode = TangentMode.Auto;
 
         [Tooltip("If enabled, Animation keyframes are slightly shuffled.")]
         public bool moveBonesAtRandomTime = true;
@@ -44,11 +50,26 @@ namespace VRCBreeze
         [Tooltip("Drag any bones here to make it move in the wind!\nDo not add any child bones inside! Physbones will move the rest of the bones itself.")]
         public BoneObjects[] bones;
 
+        [Tooltip("If enabled, custom animations will be used instead of generating. Empty clips will be generated.")]
+        public bool useCustomAnimations;
+
+        [Tooltip("+X")]
+        public AnimationClip breezeLeft;
+        [Tooltip("-X")]
+        public AnimationClip breezeRight;
+        [Tooltip("+Z")]
+        public AnimationClip breezeForward;
+        [Tooltip("-Z")]
+        public AnimationClip breezeBackward;
+
         [Tooltip("Do not remove this, unless you know what you are doing!\nYou can find this component in your avatar: 'Avatar/VRCBreeze/WorldConstraint/Rotation_Source' GameObject.")]
         public VRCRotationConstraint rotationConstraint;
 
         [Tooltip("Requires 'FX_Breeze' Animator Controller.\nYou can find this at: 'Assets/VRCBreeze/Animations/FX_Breeze.controller'")]
         public RuntimeAnimatorController sourceAnimatorController;
+
+        //[Tooltip("Requires 'VRCBreeze_SubMenu' VRCExpressionsMenu.\nYou can find this at: 'Assets/VRCBreeze/VRC/VRCBreeze_SubMenu.asset'")]
+        //public VRCExpressionsMenu expressionsMenu;
 
         [Tooltip("Automatically tries to check, if your FX is using Write Defaults ON/OFF during Avatar installment. If your controller has mixed Write Defaults, we recommend to disable this option.")]
         public bool enableAutomaticWriteDefaults = true;
@@ -56,7 +77,6 @@ namespace VRCBreeze
         [Tooltip("Show gizmos on selected Breeze Bones. Avatar (or VRCBreeze Object) must be selected and Unity Gizmos enabled! Useful when setting up Wind Strength and Breeze Bone Weight.")]
         public bool enableGizmos = false;
 
-        [HideInInspector]
         public int language;
 
         private bool isAbsolute;
@@ -98,7 +118,7 @@ namespace VRCBreeze
             {
                 if (bones[i].breezeBone == null) continue;
 
-                float radius = Mathf.Tan(windStrength * bones[i].breezeBoneWeight * Mathf.Deg2Rad) * height;
+                float radius = Mathf.Tan(windSpeed * bones[i].breezeBoneWeight * Mathf.Deg2Rad) * height;
 
                 Vector3 origin = bones[i].breezeBone.transform.position;
                 Vector3 direction = bones[i].breezeBone.transform.up * height;
@@ -131,5 +151,11 @@ namespace VRCBreeze
         Right,      // -X
         Forward,    // +Z
         Backward,   // -Z
+    }
+
+    public enum TangentMode
+    {
+        Auto,
+        Linear,
     }
 }

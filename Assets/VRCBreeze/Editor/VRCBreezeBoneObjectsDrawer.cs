@@ -5,7 +5,7 @@ using UnityEngine;
 namespace VRCBreeze
 {
     [CustomPropertyDrawer(typeof(BoneObjects))]
-    public class BoneObjectsDrawer : PropertyDrawer
+    public class VRCBreezeBoneObjectsDrawer : PropertyDrawer
     {
         public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
         {
@@ -23,6 +23,7 @@ namespace VRCBreeze
                 DrawField(ref y, position.width, property, "breezeBoneWeight");
                 DrawField(ref y, position.width, property, "invertX");
                 DrawField(ref y, position.width, property, "invertZ");
+                DrawField(ref y, position.width, property, "usePhysBoneLimits");
 
                 EditorGUI.indentLevel--;
             }
@@ -48,7 +49,7 @@ namespace VRCBreeze
             if (!property.isExpanded)
                 return EditorGUIUtility.singleLineHeight;
 
-            return EditorGUIUtility.singleLineHeight * 5;
+            return EditorGUIUtility.singleLineHeight * 6;
         }
     }
 
